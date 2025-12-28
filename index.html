@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Invite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(-50px, -50px);
+            }
+        }
+
+        .invite-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 150px;
+            padding: 60px 20px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header h1 {
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                filter: brightness(1);
+            }
+
+            50% {
+                filter: brightness(1.2);
+            }
+        }
+
+        .header p {
+            font-size: 1.8rem;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Video Section */
+        .video-section {
+            margin-bottom: 80px;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 200vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            position: relative;
+        }
+
+        .video-section.animate {
+            opacity: 1;
+        }
+
+        .scroll-prompt {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .scroll-prompt::before {
+            content: '↓';
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(10px);
+            }
+        }
+
+        .video-wrapper {
+            position: sticky;
+            top: 20px;
+            width: 100%;
+            max-width: 400px;
+            height: 600px;
+            margin: 0 auto;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            background: #000;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-wrapper:hover {
+            transform: scale(1.02);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+        }
+
+        .video-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0.5;
+            animation: borderGlow 3s infinite;
+        }
+
+        @keyframes borderGlow {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 30px;
+        }
+
+        /* Images Section */
+        .images-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .images-section.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-wrapper {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            aspect-ratio: 4/3;
+            background: #f0f0f0;
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .image-wrapper:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .image-wrapper:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .image-wrapper:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.1);
+        }
+
+        .image-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-wrapper:hover::after {
+            opacity: 1;
+        }
+
+        /* RSVP Section */
+        .rsvp-section {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(50px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rsvp-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .rsvp-section.animate {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .rsvp-section.animate::before {
+            left: 100%;
+        }
+
+        .rsvp-section h2 {
+            text-align: center;
+            color: #333;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: -1px;
+            position: relative;
+        }
+
+        .rsvp-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .rsvp-iframe-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .rsvp-iframe-wrapper iframe {
+            width: 100%;
+            max-width: 500px;
+            height: 600px;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .rsvp-iframe-wrapper iframe:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Audio Control */
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .audio-control:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .audio-icon {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Add to Calendar Button */
+        .calendar-btn-wrapper {
+            text-align: center;
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease 0.5s forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .calendar-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: white;
+            color: #764ba2;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .calendar-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: #f8f9fa;
+        }
+
+        /* Celebration Particles */
+        .celebration-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            top: -10px;
+            opacity: 0.8;
+            animation: confettiFall linear infinite;
+        }
+
+        .confetti:nth-child(1) {
+            left: 10%;
+            background: #ff6b6b;
+            animation-duration: 3s;
+            animation-delay: 0s;
+        }
+
+        .confetti:nth-child(2) {
+            left: 20%;
+            background: #4ecdc4;
+            animation-duration: 4s;
+            animation-delay: 0.5s;
+        }
+
+        .confetti:nth-child(3) {
+            left: 30%;
+            background: #ffe66d;
+            animation-duration: 3.5s;
+            animation-delay: 1s;
+        }
+
+        .confetti:nth-child(4) {
+            left: 40%;
+            background: #95e1d3;
+            animation-duration: 4.5s;
+            animation-delay: 0.2s;
+        }
+
+        .confetti:nth-child(5) {
+            left: 50%;
+            background: #f38181;
+            animation-duration: 3.2s;
+            animation-delay: 0.8s;
+        }
+
+        .confetti:nth-child(6) {
+            left: 60%;
+            background: #aa96da;
+            animation-duration: 4.2s;
+            animation-delay: 1.2s;
+        }
+
+        .confetti:nth-child(7) {
+            left: 70%;
+            background: #fcbad3;
+            animation-duration: 3.8s;
+            animation-delay: 0.3s;
+        }
+
+        .confetti:nth-child(8) {
+            left: 80%;
+            background: #ffd93d;
+            animation-duration: 4.3s;
+            animation-delay: 0.7s;
+        }
+
+        .confetti:nth-child(9) {
+            left: 90%;
+            background: #6bcf7f;
+            animation-duration: 3.6s;
+            animation-delay: 1.1s;
+        }
+
+        .star {
+            position: absolute;
+            color: #ffd700;
+            font-size: 20px;
+            top: -20px;
+            opacity: 0.7;
+            animation: starFall linear infinite;
+        }
+
+        .star:nth-child(10) {
+            left: 15%;
+            animation-duration: 5s;
+            animation-delay: 0s;
+        }
+
+        .star:nth-child(11) {
+            left: 35%;
+            animation-duration: 6s;
+            animation-delay: 1.5s;
+        }
+
+        .star:nth-child(12) {
+            left: 55%;
+            animation-duration: 5.5s;
+            animation-delay: 0.8s;
+        }
+
+        .star:nth-child(13) {
+            left: 75%;
+            animation-duration: 6.2s;
+            animation-delay: 2s;
+        }
+
+        .star:nth-child(14) {
+            left: 95%;
+            animation-duration: 5.8s;
+            animation-delay: 1.2s;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            top: -50px;
+            opacity: 0.6;
+            animation: balloonFloat linear infinite;
+        }
+
+        .balloon:nth-child(15) {
+            left: 25%;
+            background: #ff6b6b;
+            animation-duration: 8s;
+            animation-delay: 0s;
+        }
+
+        .balloon:nth-child(16) {
+            left: 45%;
+            background: #4ecdc4;
+            animation-duration: 9s;
+            animation-delay: 2s;
+        }
+
+        .balloon:nth-child(17) {
+            left: 65%;
+            background: #ffe66d;
+            animation-duration: 8.5s;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(18) {
+            left: 85%;
+            background: #aa96da;
+            animation-duration: 9.2s;
+            animation-delay: 3s;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes starFall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes balloonFloat {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateY(50vh) translateX(20px);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(100vh) translateX(-20px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+
+            .header p {
+                font-size: 1.3rem;
+            }
+
+            .video-wrapper {
+                max-width: 350px;
+                height: 550px;
+            }
+
+            .images-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .video-section {
+                min-height: 150vh;
+            }
+
+            .rsvp-section {
+                padding: 40px 25px;
+            }
+
+            .rsvp-section h2 {
+                font-size: 2.2rem;
+            }
+
+            .rsvp-iframe-wrapper iframe {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .header p {
+                font-size: 1.1rem;
+            }
+
+            .video-wrapper {
+                max-width: 300px;
+                height: 500px;
+            }
+
+            .rsvp-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Audio Player -->
+    <div class="audio-control" id="audioControl">
+        <svg class="audio-icon" id="audioIcon" viewBox="0 0 24 24">
+            <path
+                d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+        </svg>
+    </div>
+    <audio id="bgMusic" loop>
+        <!-- Placeholder for audio file -->
+        <source src="audio.mp3" type="audio/mp3">
+    </audio>
+    <div class="animated-bg"></div>
+    <div class="celebration-container" id="celebrationContainer"></div>
+
+    <div class="invite-container">
+        <!-- Header -->
+        <div class="header" id="header">
+            <h1>🎉 Celebrating ADVAIT! 🎉</h1>
+            <p>You're Invited to a Special Celebration</p>
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-section" id="videoSection">
+            <div class="scroll-prompt" id="scrollPrompt">Scroll to play the video</div>
+            <div class="video-wrapper">
+                <video id="scrollVideo" muted playsinline>
+                    <source src="video.MP4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+        <!-- Images Section -->
+        <div class="images-section" id="imagesSection">
+            <div class="image-wrapper">
+                <img src="image1.JPG" alt="Birthday celebration">
+            </div>
+            <div class="image-wrapper">
+                <img src="image2.JPG" alt="Birthday celebration">
+            </div>
+        </div>
+
+        <!-- RSVP Section -->
+        <div class="rsvp-section" id="rsvpSection">
+            <h2>RSVP</h2>
+            <div class="rsvp-iframe-wrapper">
+                <iframe
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSdkiM4fN3otWmwLbGagHquoOKQsq9BON-2jNrlEmgJ2MrZRhQ/viewform?embedded=true"
+                    width="500" height="600" frameborder="0" marginheight="0" marginwidth="0">
+                    Loading…
+                </iframe>
+            </div>
+            <div class="calendar-btn-wrapper">
+                <a href="#" class="calendar-btn" onclick="addToCalendar(); return false;">📅 Add to Calendar</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = ['header', 'videoSection', 'imagesSection', 'rsvpSection'];
+            sections.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    observer.observe(element);
+                }
+            });
+
+            // Animate header immediately on load
+            setTimeout(() => {
+                document.getElementById('header')?.classList.add('animate');
+            }, 100);
+
+            // Create celebration particles
+            createCelebrationParticles();
+
+            // Initialize scroll video
+            initScrollVideo();
+        });
+
+        // Create celebration particles effect (confetti, stars, balloons)
+        function createCelebrationParticles() {
+            const container = document.getElementById('celebrationContainer');
+
+            // Create confetti pieces
+            for (let i = 0; i < 9; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = (i * 10 + 10) + '%';
+                confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+                confetti.style.animationDelay = (Math.random() * 2) + 's';
+                container.appendChild(confetti);
+            }
+
+            // Create stars
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = '⭐';
+                star.style.left = (i * 20 + 15) + '%';
+                star.style.animationDuration = (5 + Math.random() * 2) + 's';
+                star.style.animationDelay = (Math.random() * 2) + 's';
+                container.appendChild(star);
+            }
+
+            // Create balloons
+            for (let i = 0; i < 4; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#aa96da', '#fcbad3'];
+                balloon.style.background = colors[i % colors.length];
+                balloon.style.left = (i * 20 + 25) + '%';
+                balloon.style.animationDuration = (8 + Math.random() * 2) + 's';
+                balloon.style.animationDelay = (Math.random() * 3) + 's';
+                container.appendChild(balloon);
+            }
+
+            // Continuously add more particles
+            setInterval(() => {
+                // Add random confetti
+                if (Math.random() > 0.7) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#95e1d3', '#f38181', '#aa96da', '#fcbad3', '#ffd93d', '#6bcf7f'];
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDuration = (3 + Math.random() * 2) + 's';
+                    confetti.style.animationDelay = '0s';
+                    container.appendChild(confetti);
+
+                    // Remove after animation
+                    setTimeout(() => confetti.remove(), 6000);
+                }
+            }, 500);
+        }
+
+        // Scroll-based video playback
+        let video = null;
+        let videoSection = null;
+        let scrollPrompt = null;
+        let videoLoaded = false;
+
+        function initScrollVideo() {
+            video = document.getElementById('scrollVideo');
+            videoSection = document.getElementById('videoSection');
+            scrollPrompt = document.getElementById('scrollPrompt');
+
+            if (!video || !videoSection) return;
+
+            // Load video metadata
+            video.addEventListener('loadedmetadata', () => {
+                videoLoaded = true;
+            });
+
+            // Ensure video is loaded
+            video.load();
+        }
+
+        // Scroll event handler for video scrubbing
+        let rafId = null;
+        window.addEventListener('scroll', () => {
+            if (!video || !videoSection || !videoLoaded) return;
+
+            // Hide scroll prompt when user starts scrolling
+            if (scrollPrompt && window.scrollY > 50) {
+                scrollPrompt.style.opacity = '0';
+                scrollPrompt.style.pointerEvents = 'none';
+            }
+
+            // Use requestAnimationFrame for smooth scrubbing
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => {
+                const sectionRect = videoSection.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                const currentScroll = window.scrollY;
+
+                // Get section's position relative to document
+                const sectionTop = videoSection.offsetTop;
+                const sectionHeight = videoSection.offsetHeight;
+
+                // Calculate scroll range: from when section enters viewport to when it fully exits
+                // Start scrubbing when section top reaches vertical center of viewport
+                const scrollStart = sectionTop - (windowHeight * 0.5);
+                // End scrubbing when section bottom reaches viewport top
+                const scrollEnd = sectionTop + sectionHeight - windowHeight;
+                const scrollRange = Math.max(1, scrollEnd - scrollStart); // Prevent division by zero
+
+                // Calculate progress (0 to 1) based on scroll position
+                let progress = (currentScroll - scrollStart) / scrollRange;
+                progress = Math.max(0, Math.min(1, progress)); // Clamp between 0 and 1
+
+                // Map progress to video time
+                if (video.duration && !isNaN(progress) && scrollRange > 0) {
+                    const videoTime = progress * video.duration;
+                    // Update video time smoothly
+                    if (Math.abs(video.currentTime - videoTime) > 0.05) {
+                        video.currentTime = videoTime;
+                    }
+                }
+            });
+
+            // Parallax effect for images
+            const imagesSection = document.getElementById('imagesSection');
+            if (imagesSection) {
+                const images = imagesSection.querySelectorAll('.image-wrapper');
+                images.forEach((img, index) => {
+                    const rect = img.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        const parallax = (window.innerHeight - rect.top) * 0.1;
+                        img.style.transform = `translateY(${parallax * (index % 2 === 0 ? 1 : -1)}px)`;
+                    }
+                });
+            }
+        });
+
+        // Smooth reveal animation for images on scroll
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const imageWrappers = document.querySelectorAll('.image-wrapper');
+            imageWrappers.forEach(wrapper => {
+                wrapper.style.opacity = '0';
+                wrapper.style.transform = 'translateY(30px)';
+                wrapper.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                imageObserver.observe(wrapper);
+            });
+
+            // Preloader
+            window.addEventListener('load', () => {
+                const preloader = document.getElementById('preloader');
+                if (preloader) {
+                    setTimeout(() => {
+                        preloader.classList.add('hidden');
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                        }, 800);
+                    }, 500); // Small delay to ensure smooth transition
+                }
+            });
+
+            // Audio Control
+            const audioControl = document.getElementById('audioControl');
+            const bgMusic = document.getElementById('bgMusic');
+            let isPlaying = false;
+
+            if (audioControl && bgMusic) {
+                audioControl.addEventListener('click', () => {
+                    if (isPlaying) {
+                        bgMusic.pause();
+                        // Show Music Icon (Muted/Stopped)
+                        audioControl.innerHTML = '<svg class="audio-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';
+                    } else {
+                        bgMusic.play().then(() => {
+                            // Show Pause Icon (Playing)
+                            audioControl.innerHTML = '<svg class="audio-icon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+                        }).catch(e => console.log('Audio play failed:', e));
+                    }
+                    isPlaying = !isPlaying;
+                });
+            }
+        });
+
+        function addToCalendar() {
+            const title = encodeURIComponent("Celebrating ADVAIT!");
+            const details = encodeURIComponent("You're invited to a special celebration! (Check invite for details)");
+            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+
+</html>
